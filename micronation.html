@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Official portal of the Constitutional Monarchy of Lasfritas.">
+<title>Constitutional Monarchy of Lasfritas – Official portal</title>
+<link rel="icon" href="drapeau-carre.jpg">
+<style>
+  :root {
+    --bleu: #0A37F5;
+    --rouge: #FF1005;
+    --or: #FFFF00;
+    --noir: #181818;
+    --carte: #232323;
+    --trait: #3a3a3a;
+    --texte: #f4f4f4;
+    --doux: #b9b9b9;
+    --titre: Impact, Haettenschweiler, "Arial Narrow Bold", "Anton", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    margin: 0;
+    background: var(--noir);
+    color: var(--texte);
+    font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+  h1, h2, h3, .lockup b {
+    font-family: var(--titre);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: .01em;
+    line-height: 1;
+    margin: 0;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+  .bande { height: 6px; background: linear-gradient(90deg, var(--bleu) 0 45%, var(--rouge) 45% 90%, var(--or) 90%); }
+
+  /* En-tête */
+  header { position: sticky; top: 0; z-index: 10; background: var(--noir); border-bottom: 1px solid var(--trait); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: .6rem; }
+  .lockup { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+  .lockup b { display: block; font-size: 1.6rem; }
+  .lockup small { display: block; font-family: var(--titre); text-transform: uppercase; font-size: .85rem; line-height: 1.1; }
+  header .logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  nav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+  nav a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: .25rem 0; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a:focus-visible { border-color: var(--rouge); }
+  #langue {
+    background: transparent; color: var(--texte); cursor: pointer;
+    border: 2px solid var(--bleu); border-radius: 4px;
+    font: inherit; font-weight: 700; font-size: .9rem; padding: .3rem .8rem;
+  }
+  #langue:hover, #langue:focus-visible { background: var(--bleu); }
+
+  /* Accueil */
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding-block: 4.5rem; }
+  .hero p.sur { font-family: var(--titre); text-transform: uppercase; color: var(--or); margin: 0 0 .5rem; font-size: 1.1rem; }
+  .hero h1 { font-size: clamp(3.5rem, 11vw, 7rem); }
+  .hero p.intro { color: var(--doux); font-size: 1.1rem; max-width: 34ch; margin: 1rem 0 1.75rem; }
+  .bouton { display: inline-block; background: var(--rouge); color: #fff; text-decoration: none; font-weight: 700; padding: .7rem 1.2rem; border-radius: 4px; margin: 0 .5rem .5rem 0; }
+  .bouton.alt { background: var(--bleu); }
+  .bouton:hover, .bouton:focus-visible { filter: brightness(1.15); }
+  .drapeau { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+
+  /* Sections */
+  section { padding: 4rem 0; }
+  section h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: .5rem; }
+  section h2::after { content: ""; display: block; width: 72px; height: 6px; background: var(--rouge); margin-top: .6rem; }
+  .chapo { color: var(--doux); max-width: 60ch; margin: 1rem 0 2rem; }
+
+  .symboles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 6px; padding: 1.5rem; }
+  .carte h3 { font-size: 1.4rem; margin-bottom: .5rem; }
+  .carte p { margin: 0; color: var(--doux); }
+  .pastille { display: block; width: 40px; height: 8px; margin-bottom: 1rem; }
+
+  .logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  figure { margin: 0; background: var(--noir); border: 1px solid var(--trait); border-radius: 6px; overflow: hidden; transition: transform .2s, border-color .2s; }
+  figure:hover { transform: translateY(-4px); border-color: var(--rouge); }
+  figure img { display: block; width: 100%; aspect-ratio: 1.41; object-fit: contain; }
+  figcaption { padding: .8rem 1rem; border-top: 1px solid var(--trait); font-weight: 600; }
+
+  .mascotte { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .mascotte img { width: 100%; border-radius: 6px; background: #fff; }
+
+  .alterne { background: #1f1f1f; }
+  footer { text-align: center; color: var(--doux); padding: 2rem 1rem; }
+  footer p { margin: 0 0 .5rem; }
+  footer a { font-weight: 600; }
+
+  @media (max-width: 760px) {
+    .hero .wrap, .mascotte { grid-template-columns: 1fr; gap: 2rem; }
+    header { position: static; }
+    html { scroll-padding-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    figure { transition: none; }
+    figure:hover { transform: none; }
+  }
+</style>
+</head>
+<body id="haut">
+<div class="bande"></div>
+
+<header>
+  <div class="wrap">
+    <a class="lockup" href="#accueil">
+      <img class="logo" src="drapeau-carre.jpg" alt="">
+      <span><small data-fr="Monarchie constitutionnelle de">Constitutional Monarchy of</small><b>Lasfritas</b></span>
+    </a>
+    <nav>
+      <a href="#symboles" data-fr="Symboles">Symbols</a>
+      <a href="#institutions" data-fr="Institutions">Institutions</a>
+      <a href="#mascotte" data-fr="Mascotte">Mascot</a>
+      <button id="langue" type="button" lang="fr">Français</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="accueil">
+    <div class="wrap">
+      <div>
+        <p class="sur" data-fr="Monarchie constitutionnelle de">Constitutional Monarchy of</p>
+        <h1>Lasfritas</h1>
+        <p class="intro" data-fr="Bienvenue sur le portail officiel de la Monarchie constitutionnelle de Lasfritas.">Welcome to the official portal of the Constitutional Monarchy of Lasfritas.</p>
+        <a class="bouton" href="#symboles" data-fr="Découvrir nos symboles">Discover our symbols</a>
+        <a class="bouton alt" href="#institutions" data-fr="Nos institutions">Our institutions</a>
+      </div>
+      <img class="drapeau" src="drapeau.png" alt="Flag of Lasfritas" data-fr-alt="Drapeau de Lasfritas">
+    </div>
+  </div>
+
+  <section id="symboles" class="alterne">
+    <div class="wrap">
+      <h2 data-fr="Nos symboles">Our symbols</h2>
+      <p class="chapo" data-fr="Le drapeau réunit sur un champ bleu des bandes rouges, des armoiries, une rose et une fleur de lys.">On a blue field, the flag brings together red bands, a coat of arms, a rose and a fleur-de-lis.</p>
+      <div class="symboles">
+        <article class="carte">
+          <span class="pastille" style="background:var(--bleu)"></span>
+          <h3 data-fr="Le champ bleu">The blue field</h3>
+          <p data-fr="Le fond du drapeau, sur lequel reposent tous les emblèmes.">The background of the flag, on which every emblem rests.</p>
+        </article>
+        <article class="carte">
+          <span class="pastille" style="background:var(--rouge)"></span>
+          <h3 data-fr="Les bandes rouges">The red bands</h3>
+          <p data-fr="Une grande diagonale, rejointe par une seconde branche.">A broad diagonal, joined by a second branch.</p>
+        </article>
+        <article class="carte">
+          <span class="pastille" style="background:#fff"></span>
+          <h3 data-fr="Les armoiries">The coat of arms</h3>
+          <p data-fr="Un sautoir blanc sur noir, un cerf, un mouton, un arbre et, sur le drapeau, un écusson à trois fleurs de lys.">A white saltire on black, a stag, a sheep, a tree and, on the flag, a small shield with three fleurs-de-lis.</p>
+        </article>
+        <article class="carte">
+          <span class="pastille" style="background:#c8102e"></span>
+          <h3 data-fr="La rose rouge">The red rose</h3>
+          <p data-fr="Placée au flanc du drapeau, ou au cœur des armoiries sur l'emblème rond.">Set on the side of the flag, or at the heart of the coat of arms on the round emblem.</p>
+        </article>
+        <article class="carte">
+          <span class="pastille" style="background:var(--or)"></span>
+          <h3 data-fr="La fleur de lys">The fleur-de-lis</h3>
+          <p data-fr="D'or, elle se tient à la base du drapeau.">Golden, it stands at the base of the flag.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="institutions">
+    <div class="wrap">
+      <h2 data-fr="Institutions">Institutions</h2>
+      <p class="chapo" data-fr="Les emblèmes des services de Lasfritas.">The emblems of the services of Lasfritas.</p>
+      <div class="logos">
+        <figure><img loading="lazy" src="gouvernement.png" alt="Government logo" data-fr-alt="Logo du gouvernement"><figcaption data-fr="Gouvernement">Government</figcaption></figure>
+        <figure><img loading="lazy" src="embleme.png" alt="Round emblem" data-fr-alt="Emblème rond"><figcaption data-fr="Emblème national">National emblem</figcaption></figure>
+        <figure><img loading="lazy" src="cygne.png" alt="Red swan with spread wings" data-fr-alt="Cygne rouge aux ailes déployées"><figcaption data-fr="Armée de terre">Land Army</figcaption></figure>
+        <figure><img loading="lazy" src="aviation.png" alt="Blue and red roundel with a fleur-de-lis" data-fr-alt="Cocarde bleue et rouge à fleur de lys"><figcaption data-fr="Airforce">Air Force</figcaption></figure>
+        <figure><img loading="lazy" src="marine.png" alt="Anchor and roundel" data-fr-alt="Ancre et cocarde"><figcaption data-fr="Marine">Marine Forces</figcaption></figure>
+        <figure><img loading="lazy" src="antiterrorisme.png" alt="Swan with a scythe" data-fr-alt="Cygne à la faux"><figcaption data-fr="Unité antiterroriste">Counter-Terrorism</figcaption></figure>
+        <figure><img loading="lazy" src="espace.png" alt="Rocket in orbit" data-fr-alt="Fusée en orbite"><figcaption data-fr="Programme spatial">Space programme</figcaption></figure>
+        <figure><img loading="lazy" src="ondes.png" alt="Blue and red waves" data-fr-alt="Ondes bleue et rouge"><figcaption data-fr="Services secrets">Secret Service</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="mascotte" class="alterne">
+    <div class="wrap mascotte">
+      <div>
+        <h2 data-fr="La mascotte">The mascot</h2>
+        <p class="chapo" data-fr="Lasfritas en « countryball », aux couleurs du drapeau.">Lasfritas as a "countryball", in the colours of the flag.</p>
+      </div>
+      <img loading="lazy" src="mascotte.jpeg" alt="Lasfritasball">
+    </div>
+  </section>
+</main>
+
+<div class="bande"></div>
+<footer>
+  <p data-fr="Monarchie constitutionnelle de Lasfritas">Constitutional Monarchy of Lasfritas</p>
+  <a href="#haut" data-fr="Retour en haut ↑">Back to top ↑</a>
+</footer>
+
+<script>
+  // Anglais par défaut ; le bouton bascule en français et le choix est mémorisé.
+  var textes = document.querySelectorAll('[data-fr]');
+  var images = document.querySelectorAll('[data-fr-alt]');
+  var bouton = document.getElementById('langue');
+  var langue = 'en';
+
+  textes.forEach(function (e) { e.dataset.en = e.textContent; });
+  images.forEach(function (e) { e.dataset.enAlt = e.alt; });
+
+  function appliquer(l) {
+    langue = l;
+    textes.forEach(function (e) { e.textContent = l === 'fr' ? e.dataset.fr : e.dataset.en; });
+    images.forEach(function (e) { e.alt = l === 'fr' ? e.dataset.frAlt : e.dataset.enAlt; });
+    document.documentElement.lang = l;
+    document.title = l === 'fr' ? 'Lasfritas – Portail officiel' : 'Lasfritas – Official portal';
+    bouton.textContent = l === 'fr' ? 'English' : 'Français';
+    bouton.lang = l === 'fr' ? 'en' : 'fr';
+    try { localStorage.setItem('langue', l); } catch (err) {}
+  }
+
+  bouton.addEventListener('click', function () { appliquer(langue === 'fr' ? 'en' : 'fr'); });
+
+  try { if (localStorage.getItem('langue') === 'fr') appliquer('fr'); } catch (err) {}
+</script>
+</body>
+</html>
