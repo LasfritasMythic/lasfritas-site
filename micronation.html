@@ -60,10 +60,15 @@
   .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding-block: 4.5rem; }
   .hero p.sur { font-family: var(--titre); text-transform: uppercase; color: var(--or); margin: 0 0 .5rem; font-size: 1.1rem; }
   .hero h1 { font-size: clamp(3.5rem, 11vw, 7rem); }
+  .hero p.devise { font-family: var(--titre); text-transform: uppercase; letter-spacing: .06em; margin: .75rem 0 0; }
   .hero p.intro { color: var(--doux); font-size: 1.1rem; max-width: 34ch; margin: 1rem 0 1.75rem; }
-  .bouton { display: inline-block; background: var(--rouge); color: #fff; text-decoration: none; font-weight: 700; padding: .7rem 1.2rem; border-radius: 4px; margin: 0 .5rem .5rem 0; }
+  .bouton {
+    display: inline-block; background: var(--rouge); color: #fff; text-decoration: none; cursor: pointer;
+    font: inherit; font-weight: 700; padding: .7rem 1.2rem; border: 0; border-radius: 4px; margin: 0 .5rem .5rem 0;
+  }
   .bouton.alt { background: var(--bleu); }
   .bouton:hover, .bouton:focus-visible { filter: brightness(1.15); }
+  .bouton:disabled { opacity: .6; cursor: wait; }
   .drapeau { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
 
   /* Sections */
@@ -84,6 +89,52 @@
   figure img { display: block; width: 100%; aspect-ratio: 1.41; object-fit: contain; }
   figcaption { padding: .8rem 1rem; border-top: 1px solid var(--trait); font-weight: 600; }
 
+  /* Affiches */
+  .affiches { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .affiche {
+    padding: 0; background: var(--noir); color: var(--texte); cursor: zoom-in; text-align: left;
+    border: 1px solid var(--trait); border-radius: 6px; overflow: hidden; font: inherit;
+    transition: transform .2s, border-color .2s;
+  }
+  .affiche:hover, .affiche:focus-visible { transform: translateY(-4px) rotate(-1deg); border-color: var(--or); }
+  .affiche img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+  .affiche span { display: block; padding: .6rem .8rem; font-weight: 600; font-size: .9rem; }
+  dialog { background: var(--noir); color: var(--texte); border: 1px solid var(--trait); border-radius: 6px; padding: 1rem; max-width: 95vw; text-align: center; }
+  dialog::backdrop { background: rgba(0,0,0,.85); }
+  dialog img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto 1rem; }
+
+  /* Portail citoyen */
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .services .carte { display: flex; flex-direction: column; gap: .75rem; }
+  .services .carte p { flex: 1; }
+  .services .bouton { margin: 0; align-self: flex-start; padding: .45rem .9rem; font-size: .9rem; }
+  .guichets { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+  form.carte { display: grid; gap: 1rem; }
+  form.carte h3 { font-size: 1.6rem; margin: 0; }
+  label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+  input, select, textarea {
+    width: 100%; background: var(--noir); color: var(--texte); font: inherit;
+    border: 1px solid var(--trait); border-radius: 4px; padding: .6rem .7rem;
+  }
+  textarea { min-height: 6.5rem; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--bleu); }
+  label.serment { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; }
+  label.serment input { width: auto; margin-top: .35rem; }
+  .piege { display: none; }
+  .etat { margin: 0; min-height: 1.6em; color: var(--or); font-weight: 600; }
+  .mention { margin: 0; color: var(--doux); font-size: .85rem; }
+  #carte-citoyen {
+    margin-top: 2rem; max-width: 440px; padding: 1.25rem; border-radius: 10px;
+    background: linear-gradient(135deg, var(--bleu), #061c80); border: 2px solid var(--or);
+    display: grid; grid-template-columns: 72px 1fr; gap: 1rem; align-items: center;
+  }
+  #carte-citoyen[hidden] { display: none; }
+  #carte-citoyen img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+  #carte-citoyen h3 { font-size: 1.1rem; color: var(--or); margin-bottom: .4rem; }
+  #carte-citoyen p { margin: 0; }
+  #carte-citoyen .nom { font-family: var(--titre); text-transform: uppercase; font-size: 1.5rem; line-height: 1.1; }
+  #carte-citoyen .petit { font-size: .85rem; }
+
   .mascotte { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
   .mascotte img { width: 100%; border-radius: 6px; background: #fff; }
 
@@ -93,14 +144,14 @@
   footer a { font-weight: 600; }
 
   @media (max-width: 760px) {
-    .hero .wrap, .mascotte { grid-template-columns: 1fr; gap: 2rem; }
+    .hero .wrap, .mascotte, .guichets { grid-template-columns: 1fr; gap: 2rem; }
     header { position: static; }
     html { scroll-padding-top: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    figure { transition: none; }
-    figure:hover { transform: none; }
+    figure, .affiche { transition: none; }
+    figure:hover, .affiche:hover, .affiche:focus-visible { transform: none; }
   }
 </style>
 </head>
@@ -116,6 +167,8 @@
     <nav>
       <a href="#symboles" data-fr="Symboles">Symbols</a>
       <a href="#institutions" data-fr="Institutions">Institutions</a>
+      <a href="#affiches" data-fr="Affiches">Posters</a>
+      <a href="#portail" data-fr="Portail citoyen">Citizen portal</a>
       <a href="#mascotte" data-fr="Mascotte">Mascot</a>
       <button id="langue" type="button" lang="fr">Français</button>
     </nav>
@@ -128,8 +181,9 @@
       <div>
         <p class="sur" data-fr="Monarchie constitutionnelle de">Constitutional Monarchy of</p>
         <h1>Lasfritas</h1>
+        <p class="devise" data-fr="Un peuple · Une nation · Un avenir">One people · One nation · One future</p>
         <p class="intro" data-fr="Bienvenue sur le portail officiel de la Monarchie constitutionnelle de Lasfritas.">Welcome to the official portal of the Constitutional Monarchy of Lasfritas.</p>
-        <a class="bouton" href="#symboles" data-fr="Découvrir nos symboles">Discover our symbols</a>
+        <a class="bouton" href="#citoyennete" data-fr="Devenir citoyen">Become a citizen</a>
         <a class="bouton alt" href="#institutions" data-fr="Nos institutions">Our institutions</a>
       </div>
       <img class="drapeau" src="drapeau.png" alt="Flag of Lasfritas" data-fr-alt="Drapeau de Lasfritas">
@@ -187,6 +241,115 @@
     </div>
   </section>
 
+  <section id="affiches" class="alterne">
+    <div class="wrap">
+      <h2 data-fr="Servir Lasfritas">Serve Lasfritas</h2>
+      <p class="chapo" data-fr="Les affiches officielles du Royaume. Cliquez sur une affiche pour l'agrandir.">The official posters of the Realm. Click a poster to enlarge it.</p>
+      <div class="affiches">
+        <button class="affiche" type="button"><img loading="lazy" src="affiche-ensemble.png" alt="Soldier holding the flag: together for Lasfritas" data-fr-alt="Soldat portant le drapeau : ensemble pour Lasfritas"><span data-fr="Ensemble pour Lasfritas !">Together for Lasfritas!</span></button>
+        <button class="affiche" type="button"><img loading="lazy" src="affiche-terre.png" alt="Land Army recruitment poster" data-fr-alt="Affiche de recrutement de l'armée de terre"><span data-fr="Armée de terre : engagez-vous">Land Army: enlist</span></button>
+        <button class="affiche" type="button"><img loading="lazy" src="affiche-air.png" alt="Air Force poster with a pilot and fighter jets" data-fr-alt="Affiche de l'Airforce avec un pilote et des avions de chasse"><span data-fr="Airforce : volons ensemble">Air Force: let's fly together</span></button>
+        <button class="affiche" type="button"><img loading="lazy" src="affiche-marine.png" alt="Marine Forces poster with a sailor and a warship" data-fr-alt="Affiche de la Marine avec un marin et un navire de guerre"><span data-fr="Marine : protéger nos côtes">Marine Forces: protecting our coasts</span></button>
+      </div>
+      <a class="bouton choix" href="#guichet" data-service="Enlistment" data-fr="Je m'engage">Enlist now</a>
+    </div>
+  </section>
+
+  <section id="portail">
+    <div class="wrap">
+      <h2 data-fr="Portail citoyen">Citizen portal</h2>
+      <p class="chapo" data-fr="Toutes vos démarches auprès de la Couronne, sans file d'attente.">All your dealings with the Crown, without the queue.</p>
+
+      <div class="services">
+        <article class="carte">
+          <h3 data-fr="Passeport">Passport</h3>
+          <p data-fr="Demandez votre passeport lasfritain, valable partout où on veut bien l'accepter.">Apply for your Lasfritan passport, valid wherever anyone agrees to accept it.</p>
+          <a class="bouton alt choix" href="#guichet" data-service="Passport" data-fr="Demander">Request</a>
+        </article>
+        <article class="carte">
+          <h3 data-fr="Audience royale">Royal audience</h3>
+          <p data-fr="Sollicitez quelques minutes auprès du monarque. Tenue correcte exigée.">Request a few minutes with the Monarch. Proper dress required.</p>
+          <a class="bouton alt choix" href="#guichet" data-service="Royal audience" data-fr="Demander">Request</a>
+        </article>
+        <article class="carte">
+          <h3 data-fr="Titre de noblesse">Title of nobility</h3>
+          <p data-fr="Baron, comtesse, chevalier : proposez votre candidature à l'anoblissement.">Baron, countess, knight: put yourself forward for ennoblement.</p>
+          <a class="bouton alt choix" href="#guichet" data-service="Title of nobility" data-fr="Demander">Request</a>
+        </article>
+        <article class="carte">
+          <h3 data-fr="Engagement militaire">Enlistment</h3>
+          <p data-fr="Armée de terre, Airforce ou Marine : servir, protéger, défendre.">Land Army, Air Force or Marine Forces: serve, protect, defend.</p>
+          <a class="bouton alt choix" href="#guichet" data-service="Enlistment" data-fr="Demander">Request</a>
+        </article>
+        <article class="carte">
+          <h3 data-fr="Place à bord">Seat on board</h3>
+          <p data-fr="Réservez un siège sur le prochain vol du programme spatial. Date de décollage à confirmer.">Reserve a seat on the next flight of the space programme. Launch date to be confirmed.</p>
+          <a class="bouton alt choix" href="#guichet" data-service="Space programme seat" data-fr="Demander">Request</a>
+        </article>
+        <article class="carte">
+          <h3 data-fr="Bureau des doléances">Office of Grievances</h3>
+          <p data-fr="Déposez une réclamation. Réponse garantie sous trois à cinq règnes.">File a complaint. Reply guaranteed within three to five reigns.</p>
+          <a class="bouton alt choix" href="#guichet" data-service="Grievance" data-fr="Demander">Request</a>
+        </article>
+      </div>
+
+      <div class="guichets">
+        <form class="carte" id="citoyennete">
+          <h3 data-fr="Demande de citoyenneté">Citizenship application</h3>
+          <label><span data-fr="Nom complet">Full name</span><input name="Name" required autocomplete="name"></label>
+          <label><span data-fr="Adresse e-mail">E-mail address</span><input name="Email" type="email" required autocomplete="email"></label>
+          <label><span data-fr="Pays de résidence">Country of residence</span><input name="Country" required autocomplete="country-name"></label>
+          <label><span data-fr="Je souhaite servir dans">I wish to serve in</span>
+            <select name="Wishes to serve in">
+              <option value="Civil life" data-fr="La vie civile">Civil life</option>
+              <option value="Land Army" data-fr="L'armée de terre">The Land Army</option>
+              <option value="Air Force" data-fr="L'Airforce">The Air Force</option>
+              <option value="Marine Forces" data-fr="La Marine">The Marine Forces</option>
+              <option value="Space programme" data-fr="Le programme spatial">The space programme</option>
+            </select>
+          </label>
+          <label><span data-fr="Pourquoi voulez-vous devenir Lasfritasian ?">Why do you want to become a Lasfritasian?</span><textarea name="Motivation" required></textarea></label>
+          <label class="serment"><input type="checkbox" name="Oath" value="Sworn" required><span data-fr="Je jure fidélité à la Couronne et au drapeau de Lasfritas.">I swear allegiance to the Crown and to the flag of Lasfritas.</span></label>
+          <input class="piege" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          <button class="bouton" type="submit" data-fr="Envoyer ma demande">Submit my application</button>
+          <p class="etat" role="status"></p>
+          <p class="mention" data-fr="Vos réponses sont envoyées par e-mail au gouvernement de Lasfritas.">Your answers are sent by e-mail to the Government of Lasfritas.</p>
+        </form>
+
+        <form class="carte" id="guichet">
+          <h3 data-fr="Guichet des services">Services desk</h3>
+          <label><span data-fr="Service demandé">Service requested</span>
+            <select name="Service" id="service">
+              <option value="Passport" data-fr="Passeport">Passport</option>
+              <option value="Royal audience" data-fr="Audience royale">Royal audience</option>
+              <option value="Title of nobility" data-fr="Titre de noblesse">Title of nobility</option>
+              <option value="Enlistment" data-fr="Engagement militaire">Enlistment</option>
+              <option value="Space programme seat" data-fr="Place à bord du programme spatial">Space programme seat</option>
+              <option value="Grievance" data-fr="Doléance">Grievance</option>
+            </select>
+          </label>
+          <label><span data-fr="Nom complet">Full name</span><input name="Name" required autocomplete="name"></label>
+          <label><span data-fr="Adresse e-mail">E-mail address</span><input name="Email" type="email" required autocomplete="email"></label>
+          <label><span data-fr="Précisions">Details</span><textarea name="Details" required></textarea></label>
+          <input class="piege" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          <button class="bouton" type="submit" data-fr="Envoyer ma demande">Submit my request</button>
+          <p class="etat" role="status"></p>
+          <p class="mention" data-fr="Vos réponses sont envoyées par e-mail au gouvernement de Lasfritas.">Your answers are sent by e-mail to the Government of Lasfritas.</p>
+        </form>
+      </div>
+
+      <div id="carte-citoyen" hidden>
+        <img src="drapeau-carre.jpg" alt="">
+        <div>
+          <h3 data-fr="Carte de citoyen provisoire">Provisional citizen card</h3>
+          <p class="nom" id="carte-nom"></p>
+          <p class="petit" id="carte-dossier"></p>
+          <p class="petit" data-fr="Statut : en attente de l'approbation royale">Status: awaiting royal approval</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="mascotte" class="alterne">
     <div class="wrap mascotte">
       <div>
@@ -198,6 +361,11 @@
   </section>
 </main>
 
+<dialog id="visionneuse">
+  <img src="" alt="">
+  <button class="bouton" type="button" data-fr="Fermer">Close</button>
+</dialog>
+
 <div class="bande"></div>
 <footer>
   <p data-fr="Monarchie constitutionnelle de Lasfritas">Constitutional Monarchy of Lasfritas</p>
@@ -205,6 +373,8 @@
 </footer>
 
 <script>
+  var ADRESSE = 'paulbillard@protonmail.com';
+
   // Anglais par défaut ; le bouton bascule en français et le choix est mémorisé.
   var textes = document.querySelectorAll('[data-fr]');
   var images = document.querySelectorAll('[data-fr-alt]');
@@ -219,7 +389,7 @@
     textes.forEach(function (e) { e.textContent = l === 'fr' ? e.dataset.fr : e.dataset.en; });
     images.forEach(function (e) { e.alt = l === 'fr' ? e.dataset.frAlt : e.dataset.enAlt; });
     document.documentElement.lang = l;
-    document.title = l === 'fr' ? 'Lasfritas – Portail officiel' : 'Lasfritas – Official portal';
+    document.title = l === 'fr' ? 'Monarchie constitutionnelle de Lasfritas – Portail officiel' : 'Constitutional Monarchy of Lasfritas – Official portal';
     bouton.textContent = l === 'fr' ? 'English' : 'Français';
     bouton.lang = l === 'fr' ? 'en' : 'fr';
     try { localStorage.setItem('langue', l); } catch (err) {}
@@ -228,6 +398,86 @@
   bouton.addEventListener('click', function () { appliquer(langue === 'fr' ? 'en' : 'fr'); });
 
   try { if (localStorage.getItem('langue') === 'fr') appliquer('fr'); } catch (err) {}
+
+  function t(en, fr) { return langue === 'fr' ? fr : en; }
+
+  // Affiches : agrandissement au clic.
+  var visionneuse = document.getElementById('visionneuse');
+  var grande = visionneuse.querySelector('img');
+  document.querySelectorAll('.affiche').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var img = b.querySelector('img');
+      grande.src = img.src;
+      grande.alt = img.alt;
+      visionneuse.showModal();
+    });
+  });
+  visionneuse.addEventListener('click', function (e) {
+    if (e.target === visionneuse || e.target.tagName === 'BUTTON') visionneuse.close();
+  });
+
+  // Cartes de services : présélectionnent le service dans le guichet.
+  document.querySelectorAll('.choix').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.getElementById('service').value = a.dataset.service;
+    });
+  });
+
+  // Envoi des formulaires par e-mail (service FormSubmit).
+  function numero() {
+    return 'LF-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 90000);
+  }
+
+  function envoyer(form, sujet, reussite) {
+    var etat = form.querySelector('.etat');
+    var btn = form.querySelector('button[type=submit]');
+    if (ADRESSE.indexOf('VOTRE-ADRESSE') === 0) {
+      etat.textContent = t('Sending is not configured yet: the e-mail address is missing from the page code.', "L'envoi n'est pas encore configuré : l'adresse e-mail manque dans le code de la page.");
+      return;
+    }
+    var donnees = {};
+    new FormData(form).forEach(function (v, k) { donnees[k] = v; });
+    var dossier = numero();
+    donnees.Dossier = dossier;
+    donnees._subject = sujet + ' – ' + dossier;
+    donnees._replyto = donnees.Email;
+    donnees._template = 'table';
+
+    btn.disabled = true;
+    etat.textContent = t('Sending…', 'Envoi en cours…');
+    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ADRESSE), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(donnees)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (rep) {
+        if (String(rep.success) !== 'true') throw new Error('refus');
+        reussite(etat, dossier, donnees);
+        form.reset();
+      })
+      .catch(function () {
+        etat.textContent = t('Your request could not be sent. Please try again later.', "Votre demande n'a pas pu être envoyée. Réessayez plus tard.");
+      })
+      .then(function () { btn.disabled = false; });
+  }
+
+  document.getElementById('citoyennete').addEventListener('submit', function (e) {
+    e.preventDefault();
+    envoyer(e.target, 'Citizenship application', function (etat, dossier, d) {
+      etat.textContent = t('Application received. File no. ', 'Demande reçue. Dossier n° ') + dossier;
+      document.getElementById('carte-nom').textContent = d.Name;
+      document.getElementById('carte-dossier').textContent = dossier + ' · ' + new Date().toLocaleDateString(langue);
+      document.getElementById('carte-citoyen').hidden = false;
+    });
+  });
+
+  document.getElementById('guichet').addEventListener('submit', function (e) {
+    e.preventDefault();
+    envoyer(e.target, 'Service request', function (etat, dossier) {
+      etat.textContent = t('Request received. File no. ', 'Demande reçue. Dossier n° ') + dossier;
+    });
+  });
 </script>
 </body>
 </html>
